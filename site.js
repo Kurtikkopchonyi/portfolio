@@ -66,7 +66,7 @@ const previews = {
   tasks: '<rect width="360" height="220" fill="#dce4ff"/><rect x="27" y="22" width="306" height="190" rx="7" fill="#fff" stroke="#bac9f0"/><path d="M27 47H333" stroke="#d5dcec"/><text x="40" y="39" font-size="10" font-weight="700" fill="#25365f">Планировщик</text><rect x="40" y="60" width="112" height="10" rx="3" fill="#304fcb"/><g fill="#edf0f9"><rect x="40" y="84" width="279" height="26" rx="4"/><rect x="40" y="116" width="279" height="26" rx="4"/><rect x="40" y="148" width="279" height="26" rx="4"/></g><g stroke="#8797c0" stroke-width="2" fill="#fff"><rect x="49" y="91" width="12" height="12" rx="2"/><rect x="49" y="123" width="12" height="12" rx="2"/><rect x="49" y="155" width="12" height="12" rx="2"/></g><path d="M73 97H207M73 129H183M73 161H221" stroke="#8797c0" stroke-width="4" stroke-linecap="round"/>'
 };
 function render() {
-  $("brand-name").textContent = "Kurtavyn";
+  $("brand-name").textContent = "ASLBMportfolio";
   $("hero-name").textContent = profile.name.trim() || "Начинающий разработчик";
   $("about-text").textContent = profile.about;
   const grid = $("project-grid");
