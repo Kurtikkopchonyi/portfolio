@@ -129,6 +129,11 @@ dialog input, dialog textarea { width: 100%; border: 1px solid var(--line); back
   .code { font-size: 11px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (min-width: 901px) and (max-width: 1100px) {
+  .hero { grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr); }
+  .hero-art { min-width: 0; min-height: 260px; }
+  .hero-copy { min-width: 0; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .project-card { animation: card-appear .45s ease-out backwards; transition: transform .2s ease, border-color .2s ease; }
   .project-card:nth-child(2) { animation-delay: .08s; }

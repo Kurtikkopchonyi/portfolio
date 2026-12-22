@@ -37,7 +37,7 @@ async function main() {
       return r.result.value;
     }
     await command("Runtime.enable"); await command("Page.enable");
-    for (const width of [390,1280]) {
+    for (const width of [390,768,1024,1280]) {
       await command("Emulation.setDeviceMetricsOverride",{width,height:850,deviceScaleFactor:1,mobile:width===390});
       for (const route of ["/","/demos/booking.html?mode=barber","/demos/booking.html?mode=table","/demos/mokka.html"]) {
         const url="http://127.0.0.1:4173"+route;
@@ -48,6 +48,7 @@ async function main() {
         }
         await evaluate("Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode().catch(()=>{});})).then(()=>true)");
         const info=await evaluate("({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,images:[...document.images].filter(i=>!i.complete||!i.naturalWidth).length})");
+        if (info.scroll > info.width) console.log(info,await evaluate("[...document.querySelectorAll('*')].filter(e=>e.scrollWidth>e.clientWidth+2).slice(0,16).map(e=>[e.tagName,e.className,e.clientWidth,e.scrollWidth])"));
         assert(info.scroll <= info.width,route+" overflow at "+width);
         assert.equal(info.images,0,route+" broken images");
         if (route === "/") {
