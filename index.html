@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Портфолио начинающего веб-разработчика и учебные проекты.">
+<title>Портфолио разработчика</title>
+<link rel="stylesheet" href="style.css">
+<script src="site-data.js" defer></script>
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#home" aria-label="Портфолио, на главную"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span><span id="brand-name">Портфолио</span></a>
+    <nav aria-label="Основная навигация">
+      <a href="#projects">Проекты</a><a href="#skills">Навыки</a><a href="#about">Обо мне</a><a href="#contact">Контакты</a>
+    </nav>
+    <button id="theme" class="theme" type="button" aria-label="Включить тёмную тему" title="Сменить тему">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 15.2A8.5 8.5 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+  <section class="hero wrap" id="home">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot"></span> <span id="hero-name">Начинающий разработчик</span></p>
+      <h1>Создаю сайты и полезные приложения<span class="accent">.</span></h1>
+      <p class="lead">Учусь веб-разработке и собираю проекты, в которых идея превращается в работающий интерфейс.</p>
+      <div class="actions"><a class="button primary" href="#projects">Мои проекты <span aria-hidden="true">↘</span></a><a class="button secondary" href="#contact">Связаться</a></div>
+    </div>
+    <div class="hero-art" aria-label="Иллюстрация редактора кода" role="img">
+      <div class="art-grid"></div>
+      <div class="editor">
+        <div class="editor-bar"><span class="editor-dots"><i></i><i></i><i></i></span><span>portfolio.js</span></div>
+        <div class="code">
+          <div><b>01</b><span><em>const</em> developer = {</span></div>
+          <div><b>02</b><span>&nbsp; focus: <strong>"web"</strong>,</span></div>
+          <div><b>03</b><span>&nbsp; learning: <strong>true</strong>,</span></div>
+          <div><b>04</b><span>&nbsp; projects: <strong>3</strong></span></div>
+          <div><b>05</b><span>};</span></div>
+        </div>
+        <div class="editor-foot"><span class="dot"></span> JavaScript</div>
+      </div>
+    </div>
+  </section>
+  <section class="section projects" id="projects">
+    <div class="wrap">
+      <div class="section-heading"><div><p class="section-kicker">01 / Работы</p><h2>Мои проекты</h2></div><span class="count" id="project-count"></span></div>
+      <div class="project-grid" id="project-grid"></div>
+    </div>
+  </section>
+  <section class="section wrap lower" id="skills">
+    <div class="section-heading"><div><p class="section-kicker">02 / Инструменты</p><h2>Навыки</h2></div></div>
+    <div class="skills-grid">
+      <article><h3>HTML</h3><p>Структура страниц и семантическая разметка.</p></article>
+      <article><h3>CSS</h3><p>Адаптивные макеты и оформление интерфейсов.</p></article>
+      <article><h3>JavaScript</h3><p>Интерактивные элементы и логика приложений.</p></article>
+      <article><h3>Git</h3><p>История изменений и работа с версиями кода.</p></article>
+    </div>
+  </section>
+  <section class="section info-section" id="about">
+    <div class="wrap info-grid">
+      <div><p class="section-kicker">03 / Профиль</p><h2>Обо мне</h2></div>
+      <p id="about-text" class="info-text"></p>
+    </div>
+  </section>
+  <section class="section wrap" id="contact">
+    <div class="section-heading"><div><p class="section-kicker">04 / Связь</p><h2>Контакты</h2></div></div>
+    <div id="contact-links" class="actions"></div>
+    <div id="contact-empty" class="muted"><p>Добавьте email и GitHub в настройках портфолио.</p><button id="edit-contact" class="button secondary" type="button">Добавить контакты</button></div>
+  </section>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><span>Портфолио разработчика</span><button id="edit" class="text-button" type="button">Редактировать данные</button></div></footer>
+<dialog id="editor-dialog">
+  <form id="profile-form">
+    <div class="dialog-heading"><h2>Данные портфолио</h2><button id="close-dialog" type="button" class="text-button">Закрыть</button></div>
+    <label>Имя <input name="name" maxlength="60" placeholder="Ваше имя"></label>
+    <label>Обо мне <textarea name="about" rows="4" maxlength="700"></textarea></label>
+    <label>GitHub <input name="github" type="url" placeholder="https://github.com/…"></label>
+    <label>Email <input name="email" type="email" placeholder="Ваш email"></label>
+    <p class="muted">Изменения сохраняются в этом браузере. Для переноса скачайте файл данных.</p>
+    <div class="actions"><button class="button primary" type="submit">Сохранить</button><button id="export" class="button secondary" type="button">Скачать данные</button></div>
+    <p id="form-message" role="status"></p>
+  </form>
+</dialog>
+</body>
+</html>

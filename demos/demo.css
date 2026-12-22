@@ -1,0 +1,16 @@
+.demo-main { max-width: 850px; padding-block: 55px; }
+.demo-main h1 { font-size: clamp(38px,6vw,65px); }
+#add-form { display: flex; gap: 10px; margin-block: 28px 18px; }
+#new-item { flex: 1; min-width: 0; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 10px 13px; }
+.demo-items { display: grid; gap: 10px; margin-block: 15px; }
+.demo-row { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+.demo-row .item-name { flex: 1; overflow-wrap: anywhere; }
+.demo-row input[type="checkbox"] { accent-color: var(--accent); width: 20px; height: 20px; }
+.demo-row.done .item-name { text-decoration: line-through; color: var(--muted); }
+.filters, .days { display: flex; gap: 7px; flex-wrap: wrap; }
+.filters button, .day { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); padding: 6px 10px; }
+.filters button[aria-pressed="true"], .day[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.habit-row { display: grid; gap: 10px; }
+.day { min-width: 36px; padding: 6px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media(max-width:500px) { .demo-main { padding-block: 32px; } .demo-row { padding: 10px; } #add-form { flex-wrap: wrap; } }

@@ -1,0 +1,71 @@
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light;
+  --bg: #f6f3ed;
+  --paper: #fffdf9;
+  --text: #28231f;
+  --muted: #665e55;
+  --line: #d9d2c8;
+  --accent: #694631;
+}
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.site-header { background: var(--paper); border-bottom: 1px solid var(--line); }
+.header-inner { max-width: 1080px; margin: auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { font-size: 21px; font-weight: 700; letter-spacing: -.03em; }
+.label, .muted, .note { color: var(--muted); }
+.label, .note { font-size: 14px; }
+.page { max-width: 1080px; margin: auto; padding: 34px 24px 48px; }
+.intro { margin-bottom: 26px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.15; letter-spacing: -.045em; }
+h2 { font-size: 24px; line-height: 1.25; letter-spacing: -.025em; }
+h3 { font-size: 18px; }
+.intro p { margin-top: 8px; color: var(--muted); }
+.layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(280px, 1fr); gap: 24px; align-items: start; }
+.category { margin-bottom: 24px; }
+.category h3 { margin: 0 0 10px; }
+.product, .cart, .receipt, .assistant { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+.product { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 15px 16px; margin-bottom: 8px; }
+.product-name { font-weight: 650; }
+.product-meta { color: var(--muted); font-size: 14px; margin-top: 3px; }
+.primary, .secondary, .step, .remove { border: 1px solid var(--accent); border-radius: 6px; padding: 9px 13px; font-weight: 600; }
+.primary { background: var(--accent); color: white; }
+.secondary, .step, .remove { background: transparent; color: var(--accent); }
+.full { width: 100%; }
+.cart, .receipt, .assistant { padding: 20px; }
+.cart-heading, .totals > div, .cart-row-top, .receipt-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+#cart-count { font-size: 14px; color: var(--muted); white-space: nowrap; }
+#empty { margin: 18px 0; }
+.cart-row { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.cart-row-top { font-weight: 600; }
+.controls { display: flex; align-items: center; gap: 8px; margin-top: 9px; }
+.step { min-width: 34px; min-height: 34px; padding: 2px 8px; }
+.remove { margin-left: auto; font-size: 13px; padding: 5px 8px; border-color: var(--line); }
+.totals { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 14px; }
+.totals > div + div { margin-top: 7px; }
+#total { font-size: 23px; }
+.note { margin: 10px 0 14px; }
+.receipt, .assistant { margin-top: 20px; }
+.receipt p, .receipt-row { margin-top: 8px; }
+.receipt-row { padding: 7px 0; border-bottom: 1px solid var(--line); }
+.payment { border-top: 1px solid var(--line); margin: 16px 0; padding-top: 14px; }
+#receipt-payment { white-space: pre-wrap; }
+summary { cursor: pointer; font-weight: 650; }
+.chat { display: grid; gap: 8px; margin: 14px 0; }
+.bubble { padding: 10px 12px; border: 1px solid var(--line); border-radius: 7px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.mine { background: var(--bg); }
+form { display: flex; gap: 8px; }
+input { min-width: 0; flex: 1; padding: 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--text); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+[hidden] { display: none !important; }
+@media (max-width: 720px) {
+  .layout { grid-template-columns: 1fr; gap: 8px; }
+  .page { padding: 24px 14px 32px; }
+  .header-inner { padding: 13px 14px; }
+  .cart, .receipt, .assistant { padding: 16px; }
+  .product { padding: 12px; }
+}

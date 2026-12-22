@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кофейня — меню и заказ</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner"><span class="brand">Кофейня</span><span class="label">Учебный заказ</span></div>
+</header>
+<main class="page">
+  <div class="intro"><h1>Меню кофейни</h1><p>Здравствуйте! Выберите напитки и закуски для заказа.</p></div>
+  <div class="layout">
+    <section aria-labelledby="menu-title">
+      <h2 id="menu-title" class="visually-hidden">Меню</h2>
+      <div id="menu"></div>
+    </section>
+    <aside class="cart" aria-labelledby="cart-title">
+      <div class="cart-heading"><h2 id="cart-title">Корзина</h2><span id="cart-count">0 шт.</span></div>
+      <p id="empty" class="muted">Корзина пока пуста.</p>
+      <div id="cart-items"></div>
+      <div class="totals">
+        <div><span>Итого</span><strong id="total">0 ₸</strong></div>
+        <div><span>Время</span><span id="time">—</span></div>
+        <p class="note">Время приблизительное, при одновременном приготовлении.</p>
+      </div>
+      <button id="checkout" class="primary full" disabled>Оформить заказ</button>
+    </aside>
+  </div>
+  <section id="receipt" class="receipt" hidden tabindex="-1" aria-labelledby="receipt-title">
+    <h2 id="receipt-title">Заказ оформлен</h2>
+    <p class="muted">Учебный заказ сохранён только на этой странице.</p>
+    <div id="receipt-items"></div>
+    <p id="receipt-total"></p>
+    <p id="receipt-time"></p>
+    <div class="payment"><h3>Реквизиты</h3><p id="receipt-payment"></p><p class="note">В реальной кофейне дождитесь подтверждения сотрудника перед оплатой.</p></div>
+    <button id="new-order" class="secondary">Новый заказ</button>
+  </section>
+  <details class="assistant">
+    <summary>Чат с помощником</summary>
+    <div id="chat" class="chat" aria-live="polite"></div>
+    <form id="chat-form">
+      <label for="message" class="visually-hidden">Сообщение</label>
+      <input id="message" placeholder="Напишите, например, «2 латте»" autocomplete="off" required>
+      <button class="primary" type="submit">Отправить</button>
+    </form>
+    <p class="note">Помощник работает по локальным правилам.</p>
+  </details>
+  <div id="status" class="visually-hidden" role="status" aria-live="polite"></div>
+</main>
+<script src="payment-config.js"></script>
+<script src="rules.js"></script>
+<script src="cart.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
