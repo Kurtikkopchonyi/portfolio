@@ -4,7 +4,7 @@ const storageKey = "portfolio-profile-v1";
 let profile = { ...SITE_DEFAULTS };
 try {
   const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
-  for (const key of ["name","about","github","email"]) if (typeof saved[key] === "string") profile[key] = saved[key];
+  for (const key of ["name","about","github","email","telegram"]) if (typeof saved[key] === "string") profile[key] = saved[key];
 } catch {}
 function store(key, value) { try { localStorage.setItem(key,value); } catch {} }
 function element(tag, className, text) {
@@ -19,6 +19,30 @@ function validGithub(value) {
     const url = new URL(value);
     return url.protocol === "https:" && url.hostname === "github.com" && url.pathname.length > 1 && !url.username && !url.password ? url.href : "";
   } catch { return ""; }
+}
+function telegramName(value) {
+  const name = String(value || "").trim().replace(/^@/, "");
+  return /^[a-zA-Z0-9_]{5,32}$/.test(name) ? name : "";
+}
+async function copyTelegram(name) {
+  const text = "@" + name;
+  const status = $("copy-status");
+  try {
+    if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(text);
+    else throw new Error("Clipboard unavailable");
+  } catch {
+    const field = document.createElement("textarea");
+    field.value = text;
+    field.style.position = "fixed";
+    field.style.opacity = "0";
+    document.body.append(field);
+    field.select();
+    let copied = false;
+    try { copied = document.execCommand("copy"); } catch {}
+    finally { field.remove(); }
+    if (!copied) { status.textContent = "Не удалось скопировать. Ник — " + text; return; }
+  }
+  status.textContent = "Скопировано: " + text;
 }
 function projectUrl(value) {
   if (typeof value !== "string") return "";
@@ -63,6 +87,15 @@ function render() {
   if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.email)) {
     const a = element("a","button primary","Написать на email"); a.href="mailto:"+encodeURIComponent(profile.email).replace(/%40/g,"@"); contacts.append(a);
   }
+  const telegram = telegramName(profile.telegram);
+  if (telegram) {
+    const a = element("a","button secondary","Telegram: @" + telegram);
+    a.href = "https://t.me/" + telegram; a.target = "_blank"; a.rel = "noopener noreferrer";
+    const copy = element("button","button secondary","Скопировать ник");
+    copy.type = "button";
+    copy.addEventListener("click",()=>copyTelegram(telegram));
+    contacts.append(a, copy);
+  }
   $("contact-empty").hidden = contacts.children.length > 0;
 }
 let theme = "light";
@@ -77,16 +110,17 @@ function applyTheme() {
 $("theme").addEventListener("click",()=>{theme=theme==="dark"?"light":"dark";store("portfolio-theme",theme);applyTheme();});
 const dialog = $("editor-dialog"), form = $("profile-form");
 function openEditor() {
-  for (const key of ["name","about","github","email"]) form.elements[key].value=profile[key];
+  for (const key of ["name","about","github","email","telegram"]) form.elements[key].value=profile[key] || "";
   $("form-message").textContent=""; dialog.showModal();
 }
 $("edit").addEventListener("click",openEditor);
 $("edit-contact").addEventListener("click",openEditor);
 $("close-dialog").addEventListener("click",()=>dialog.close());
 function readForm() {
-  const values = Object.fromEntries(["name","about","github","email"].map(k=>[k,form.elements[k].value.trim()]));
+  const values = Object.fromEntries(["name","about","github","email","telegram"].map(k=>[k,form.elements[k].value.trim()]));
   if (values.github && !validGithub(values.github)) { $("form-message").textContent="Укажите ссылку вида https://github.com/имя."; return null; }
   if (values.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) { $("form-message").textContent="Проверьте email."; return null; }
+  if (values.telegram && !telegramName(values.telegram)) { $("form-message").textContent="Укажите корректный ник Telegram."; return null; }
   return values;
 }
 form.addEventListener("submit",e=>{
