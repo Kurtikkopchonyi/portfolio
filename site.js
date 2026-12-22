@@ -4,7 +4,11 @@ const storageKey = "portfolio-profile-v1";
 let profile = { ...SITE_DEFAULTS };
 try {
   const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
-  for (const key of ["name","about","github","email","telegram"]) if (typeof saved[key] === "string") profile[key] = saved[key];
+  const oldDefaultAbout = "Изучаю веб-разработку и создаю небольшие приложения, чтобы закреплять знания на практике. Мне интересны понятные интерфейсы и удобные решения.";
+  for (const key of ["name","about","github","email","telegram"]) {
+    if (key === "about" && saved[key] === oldDefaultAbout) continue;
+    if (typeof saved[key] === "string") profile[key] = saved[key];
+  }
 } catch {}
 function store(key, value) { try { localStorage.setItem(key,value); } catch {} }
 function element(tag, className, text) {
