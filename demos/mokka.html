@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mokka — учебное кафе</title>
+<link rel="stylesheet" href="mokka.css">
+<script src="mokka.js" defer></script>
+</head>
+<body>
+<header class="bar"><a class="back" href="../index.html#projects">← Портфолио</a><a class="brand" href="#home">Mokka</a><button id="cart-open">Корзина <span id="count">0</span></button></header>
+<main id="home">
+  <section class="hero"><div><p class="small">Учебное кафе</p><h1>Кофе и завтрак<br>в Mokka</h1><p>Напитки, десерты и завтраки с собой или с доставкой.</p><a class="cta" href="#menu">Смотреть меню</a></div><img src="coffee-photo.jpg" alt="Чашка кофе на столе"></section>
+  <section id="menu" class="menu"><p class="small">Меню кафе</p><h2>Выберите заказ</h2><div id="filters" class="filters" aria-label="Категории"></div><div id="products" class="products"></div></section>
+  <section class="menu"><h2>Последние заказы</h2><div id="history"></div></section>
+</main>
+<dialog id="cart"><div class="drawer"><div class="drawer-head"><h2>Корзина</h2><button id="cart-close" aria-label="Закрыть корзину">Закрыть</button></div>
+<div id="cart-items"></div><p id="total"></p><p id="estimate"></p>
+<form id="checkout">
+<label>Получение<select id="delivery"><option value="pickup">Самовывоз</option><option value="delivery">Доставка</option></select></label>
+<label>Имя<input id="customer" required minlength="2" maxlength="80" autocomplete="name"></label>
+<label>Телефон<input id="phone" required type="tel" minlength="7" maxlength="20" autocomplete="tel"></label>
+<label id="address-label" hidden>Адрес<input id="address" maxlength="200" autocomplete="street-address"></label>
+<label>Комментарий<textarea id="note" maxlength="300" rows="2"></textarea></label>
+<button class="cta" type="submit">Оформить заказ</button>
+</form><p id="result" role="status"></p></div></dialog>
+<footer> Mokka · Учебный проект </footer>
+</body></html>

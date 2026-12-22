@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Демонстрация бота</title>
+<link rel="stylesheet" href="showcase.css">
+<script src="../booking/engine.js" defer></script>
+<script src="booking-ui.js" defer></script>
+</head>
+<body>
+<header class="top"><a href="../index.html#projects">← Портфолио</a><span>Учебная демонстрация</span></header>
+<main class="booking-layout">
+  <section class="intro"><p class="eyebrow">Боты / Запись</p><h1 id="title"></h1><p id="description"></p>
+  <p>Попробуйте пройти запись в чате. Данные сохраняются в этом браузере.</p>
+  <button id="reset" type="button">Начать диалог заново</button></section>
+  <section class="chat" aria-label="Демонстрация переписки">
+    <div class="chat-head"><strong id="chat-title"></strong><span>Учебный чат</span></div>
+    <div id="messages" class="messages" role="log" aria-live="polite"></div>
+    <form id="chat-form"><label class="sr" for="message">Сообщение</label><input id="message" placeholder="Введите номер или сообщение" maxlength="100" required autocomplete="off"><button>Отправить</button></form>
+    <div id="choices" class="choices"></div>
+  </section>
+</main>
+</body></html>

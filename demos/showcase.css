@@ -1,0 +1,19 @@
+:root{font-family:system-ui,sans-serif;color:#26221f;background:#f6f3ee;--accent:#704b36;--line:#d8d0c6}
+*{box-sizing:border-box}body{margin:0}a{color:var(--accent)}button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:.65rem 1rem;background:#fff;color:inherit}
+button:hover{border-color:var(--accent)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #9d6848;outline-offset:2px}
+.top{display:flex;justify-content:space-between;gap:1rem;padding:1rem max(5vw,1rem);border-bottom:1px solid var(--line);align-items:center}
+.top span,.eyebrow,.chat-head span{font-size:.85rem;color:#675b51}.top a{text-decoration:none}
+.booking-layout{max-width:1100px;margin:4rem auto;padding:0 1.25rem;display:grid;grid-template-columns:1fr 1.1fr;gap:4rem;align-items:start}
+h1{font-size:clamp(2.5rem,6vw,5rem);line-height:1.05;letter-spacing:-.05em;margin:.5rem 0 1.5rem}
+.intro p{line-height:1.6}.chat{border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}
+.chat-head{padding:1rem 1.2rem;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:1rem}
+.messages{height:370px;overflow:auto;padding:1rem;display:flex;flex-direction:column;gap:.65rem;background:#f1ece4}
+.bubble{white-space:pre-wrap;overflow-wrap:anywhere;padding:.75rem 1rem;border-radius:12px;max-width:90%;line-height:1.45;font-size:.95rem;flex-shrink:0}
+.bot{background:white;align-self:flex-start}.user{background:#e4d3c2;align-self:flex-end}.typing{font-size:.8rem;color:#675b51}
+#chat-form{display:flex;gap:.5rem;padding:.8rem}input,select,textarea{min-width:0;border:1px solid var(--line);border-radius:8px;padding:.7rem;background:#fff;color:#26221f}
+#chat-form input{flex:1}#chat-form button,.primary{background:var(--accent);color:white;border-color:var(--accent)}
+.choices{display:flex;flex-wrap:wrap;gap:.4rem;padding:0 .8rem .8rem}.choices:empty{display:none}.choices button{padding:.4rem .7rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:760px){.booking-layout{grid-template-columns:1fr;gap:1.5rem;margin:2rem auto}.messages{height:340px}.top span{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

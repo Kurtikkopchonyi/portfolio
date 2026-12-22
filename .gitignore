@@ -17,3 +17,5 @@ Thumbs.db
 coverage/
 dist/
 .tmp/
+booking/bookings.json
+booking/bookings.json.tmp
